@@ -438,10 +438,10 @@ void GUI::ShowFileDialogOpen() {
         style.Colors[ImGuiCol_Text]; // Текущий цвет текста
     // настройка внешнего вида панели файлового диалога - иконки для файлов и
     // каталогов
-    ImGuiFileDialog::Instance()->SetFileStyle(IGFD_FileStyleByExtention, ".db",
+    ImGuiFileDialog::Instance()->setFileStyle(IGFD_FileStyleByExtention, ".db",
                                               ImVec4(0.0f, 0.8f, 0.6f, 0.9f),
                                               ICON_FA_DATA_BASE);
-    ImGuiFileDialog::Instance()->SetFileStyle(IGFD_FileStyleByTypeDir, "",
+    ImGuiFileDialog::Instance()->setFileStyle(IGFD_FileStyleByTypeDir, "",
                                               currentTextColor,
                                               ICON_FA_FOLDER); // Папки
 
@@ -453,7 +453,7 @@ void GUI::ShowFileDialogOpen() {
     // Обновляем стиль перед открытием
     // ImGuiFileDialog::Instance()->SetStyle(ImGui::GetStyle());
 
-    ImGuiFileDialog::Instance()->OpenDialog(
+    ImGuiFileDialog::Instance()->openDialog(
         "ChooseFileDlgOpen",  // Уникальный ID
         "Выберите файл базы", // Заголовок
         //            ".*,.db,.pdf",     // Фильтры (через запятую)
@@ -463,17 +463,17 @@ void GUI::ShowFileDialogOpen() {
 
     ImGuiViewport *viewport = ImGui::GetMainViewport();
     // Обработка выбора файла
-    if (ImGuiFileDialog::Instance()->Display(
+    if (ImGuiFileDialog::Instance()->display(
             "ChooseFileDlgOpen",
             ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove,
             viewport->Size, // Размер - весь вьюпорт
             viewport->Size  // Минимальный размер
             )) {
-        if (ImGuiFileDialog::Instance()->IsOk()) { // action if OK
+        if (ImGuiFileDialog::Instance()->isOk()) { // action if OK
             std::string filePathName =
-                ImGuiFileDialog::Instance()->GetFilePathName();
+                ImGuiFileDialog::Instance()->getFilePathName();
             std::string filePath =
-                ImGuiFileDialog::Instance()->GetCurrentPath();
+                ImGuiFileDialog::Instance()->getCurrentPath();
 
             // std::cout << "Выбран файл имя: " << filePathName << std::endl;
             // std::cout << "Выбран файл: " << filePath << std::endl;
@@ -497,7 +497,7 @@ void GUI::ShowFileDialogOpen() {
         }
 
         // Закрываем диалог
-        ImGuiFileDialog::Instance()->Close();
+        ImGuiFileDialog::Instance()->close();
         showFileDialogOpen = false;
     }
 }
@@ -511,10 +511,10 @@ void GUI::ShowFileDialogNew() {
         style.Colors[ImGuiCol_Text]; // Текущий цвет текста
     // настройка внешнего вида панели файлового диалога - иконки для файлов и
     // каталогов
-    ImGuiFileDialog::Instance()->SetFileStyle(IGFD_FileStyleByExtention, ".db",
+    ImGuiFileDialog::Instance()->setFileStyle(IGFD_FileStyleByExtention, ".db",
                                               ImVec4(0.0f, 0.8f, 0.6f, 0.9f),
                                               ICON_FA_DATA_BASE);
-    ImGuiFileDialog::Instance()->SetFileStyle(IGFD_FileStyleByTypeDir, "",
+    ImGuiFileDialog::Instance()->setFileStyle(IGFD_FileStyleByTypeDir, "",
                                               currentTextColor,
                                               ICON_FA_FOLDER); // Папки
 
@@ -523,7 +523,7 @@ void GUI::ShowFileDialogNew() {
     config.filePathName = "new_base.db"; // Имя по умолчанию
     config.flags =
         ImGuiFileDialogFlags_Modal | ImGuiFileDialogFlags_ConfirmOverwrite;
-    ImGuiFileDialog::Instance()->OpenDialog(
+    ImGuiFileDialog::Instance()->openDialog(
         "ChooseFileDlgOpen",       // Уникальный ID
         "Веведите имя новой базы", // Заголовок
         //            ".*,.db,.pdf",     // Фильтры (через запятую)
@@ -533,17 +533,17 @@ void GUI::ShowFileDialogNew() {
 
     // Обработка выбора файла
     ImGuiViewport *viewport = ImGui::GetMainViewport();
-    if (ImGuiFileDialog::Instance()->Display(
+    if (ImGuiFileDialog::Instance()->display(
             "ChooseFileDlgOpen",
             ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove,
             viewport->Size, // Размер - весь вьюпорт
             viewport->Size  // Минимальный размер
             )) {
-        if (ImGuiFileDialog::Instance()->IsOk()) { // action if OK
+        if (ImGuiFileDialog::Instance()->isOk()) { // action if OK
             std::string filePathName =
-                ImGuiFileDialog::Instance()->GetFilePathName();
+                ImGuiFileDialog::Instance()->getFilePathName();
             std::string filePath =
-                ImGuiFileDialog::Instance()->GetCurrentPath();
+                ImGuiFileDialog::Instance()->getCurrentPath();
 
             // std::cout << "Выбран файл имя: " << filePathName << std::endl;
             // std::cout << "Выбран файл: " << filePath << std::endl;
@@ -572,7 +572,7 @@ void GUI::ShowFileDialogNew() {
         }
 
         // Закрываем диалог
-        ImGuiFileDialog::Instance()->Close();
+        ImGuiFileDialog::Instance()->close();
         showFileDialogNew = false;
     }
 }
@@ -586,10 +586,10 @@ void GUI::ShowFileDialogSaveAs() {
         style.Colors[ImGuiCol_Text]; // Текущий цвет текста
     // настройка внешнего вида панели файлового диалога - иконки для файлов и
     // каталогов
-    ImGuiFileDialog::Instance()->SetFileStyle(IGFD_FileStyleByExtention, ".db",
+    ImGuiFileDialog::Instance()->setFileStyle(IGFD_FileStyleByExtention, ".db",
                                               ImVec4(0.0f, 0.8f, 0.6f, 0.9f),
                                               ICON_FA_DATA_BASE);
-    ImGuiFileDialog::Instance()->SetFileStyle(IGFD_FileStyleByTypeDir, "",
+    ImGuiFileDialog::Instance()->setFileStyle(IGFD_FileStyleByTypeDir, "",
                                               currentTextColor,
                                               ICON_FA_FOLDER); // Папки
 
@@ -599,7 +599,7 @@ void GUI::ShowFileDialogSaveAs() {
     config.flags =
         ImGuiFileDialogFlags_Modal | ImGuiFileDialogFlags_ConfirmOverwrite;
 
-    ImGuiFileDialog::Instance()->OpenDialog(
+    ImGuiFileDialog::Instance()->openDialog(
         "ChooseFileDlgOpen",      // Уникальный ID
         "Задайте новое имя базы", // Заголовок
         //            ".*,.db,.pdf",     // Фильтры (через запятую)
@@ -609,17 +609,17 @@ void GUI::ShowFileDialogSaveAs() {
 
     // Обработка выбора файла
     ImGuiViewport *viewport = ImGui::GetMainViewport();
-    if (ImGuiFileDialog::Instance()->Display(
+    if (ImGuiFileDialog::Instance()->display(
             "ChooseFileDlgOpen",
             ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove,
             viewport->Size, // Размер - весь вьюпорт
             viewport->Size  // Минимальный размер
             )) {
-        if (ImGuiFileDialog::Instance()->IsOk()) { // action if OK
+        if (ImGuiFileDialog::Instance()->isOk()) { // action if OK
             std::string filePathName =
-                ImGuiFileDialog::Instance()->GetFilePathName();
+                ImGuiFileDialog::Instance()->getFilePathName();
             std::string filePath =
-                ImGuiFileDialog::Instance()->GetCurrentPath();
+                ImGuiFileDialog::Instance()->getCurrentPath();
 
             // std::cout << "Выбран файл имя: " << filePathName << std::endl;
             // std::cout << "Выбран файл: " << filePath << std::endl;
@@ -657,7 +657,7 @@ void GUI::ShowFileDialogSaveAs() {
         }
 
         // Закрываем диалог
-        ImGuiFileDialog::Instance()->Close();
+        ImGuiFileDialog::Instance()->close();
         showFileDialogSaveAs = false;
     }
 }

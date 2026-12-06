@@ -104,7 +104,8 @@ else()
     FetchContent_Declare(
         imgui
         GIT_REPOSITORY https://github.com/ocornut/imgui.git
-        GIT_TAG docking
+        # docking — подвижная ветка, фиксируем проверенный коммит.
+        GIT_TAG 5635ee045a44345c42ab906d341018a3123568a6
     )
     FetchContent_MakeAvailable(imgui)
     set(IMGUI_DIR ${imgui_SOURCE_DIR})
@@ -119,14 +120,16 @@ file(GLOB IMGUI_SOURCES
 )
 
 
-# Для ImGuiFileDialog: сначала используем локальный thirdparty, иначе скачиваем
+# Для ImGuiFileDialog: сначала используем локальный thirdparty, иначе скачиваем.
+# Версия зафиксирована: в master публичный API переименован в camelCase,
+# и плавающий тег ломал сборку.
 if(EXISTS "${CMAKE_SOURCE_DIR}/thirdparty/ImGuiFileDialog/ImGuiFileDialog.h")
     set(ImGuiFileDialog_DIR ${CMAKE_SOURCE_DIR}/thirdparty/ImGuiFileDialog)
 else()
     FetchContent_Declare(
         imguifiledialog
         GIT_REPOSITORY https://github.com/aiekick/ImGuiFileDialog.git
-        GIT_TAG master
+        GIT_TAG badc2befb4083cdc3db335d7c9f2408dc25aeb03
     )
     FetchContent_MakeAvailable(imguifiledialog)
     set(ImGuiFileDialog_DIR ${imguifiledialog_SOURCE_DIR})
